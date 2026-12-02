@@ -14,19 +14,21 @@
   size: 10pt,
   lang: "en",
 )
+// Keep straight ASCII punctuation so text extraction stays ATS-safe.
+#set smartquote(enabled: false)
 #set par(
   justify: false,
-  leading: 0.62em,
+  leading: 0.63em,
   spacing: 3pt,
 )
 #set block(above: 2pt, below: 2pt)
 #set heading(numbering: none)
-#set list(indent: 0pt, body-indent: 11pt, spacing: 3.5pt)
+#set list(indent: 0pt, body-indent: 11pt, spacing: 4pt)
 
 #show link: set text(fill: black)
 #show heading.where(level: 2): set text(size: 11.5pt, weight: "bold", tracking: 0.04em)
 #show heading.where(level: 2): set block(
-  above: 9pt,
+  above: 12pt,
   below: 5pt,
   width: 100%,
   inset: (bottom: 4pt),
@@ -51,16 +53,13 @@
   #text(size: 10.5pt)[ | #focus]
   #v(4pt)
   #text(size: 8.1pt)[
-    #location ·
-    #link("mailto:" + email)[#email] ·
-    #link("https://linkedin.com/in/" + linkedin)[linkedin.com/in/#linkedin] ·
-    #link("https://github.com/" + github)[github.com/#github] ·
+    #location |
+    #link("mailto:" + email)[#email] |
+    #link("https://linkedin.com/in/" + linkedin)[linkedin.com/in/#linkedin] |
+    #link("https://github.com/" + github)[github.com/#github] |
     #link("https://" + website)[#website]
   ]
 ]
-
-== SUMMARY
-#include "sections/summary.typ"
 
 == TECHNICAL SKILLS
 #include "sections/skills/ai-ml.typ"
@@ -77,7 +76,7 @@
 // #include "sections/projects/image-colorization.typ"
 // #include "sections/projects/f1-strategy.typ"
 
-== EXPERIENCE
+== WORK EXPERIENCE
 #include "sections/experience/internship.typ"
 
 == EDUCATION
