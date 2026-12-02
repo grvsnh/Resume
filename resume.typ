@@ -6,7 +6,7 @@
 
 #set page(
   paper: "a4",
-  margin: 0.45in,
+  margin: 0.5in,
   numbering: none,
 )
 #set text(
@@ -16,17 +16,17 @@
 )
 #set par(
   justify: false,
-  leading: 0.6em,
-  spacing: 2.6pt,
+  leading: 0.62em,
+  spacing: 3pt,
 )
 #set block(above: 2pt, below: 2pt)
 #set heading(numbering: none)
-#set list(indent: 0pt, body-indent: 11pt, spacing: 3pt)
+#set list(indent: 0pt, body-indent: 11pt, spacing: 3.5pt)
 
 #show link: set text(fill: black)
 #show heading.where(level: 2): set text(size: 11.5pt, weight: "bold", tracking: 0.04em)
 #show heading.where(level: 2): set block(
-  above: 8pt,
+  above: 9pt,
   below: 5pt,
   width: 100%,
   inset: (bottom: 4pt),
@@ -36,17 +36,19 @@
 #show list: set block(above: 3pt, below: 0pt)
 
 #let name = "Gaurav Singh"
+#let role = read("release-info.txt").split("\n").at(0).trim()
 #let focus = "Computer Vision, LLM Systems & Applied Machine Learning"
 
 #set document(
-  title: name + " - Resume",
+  title: name + " - " + role + " Resume",
   author: name,
 )
 
 #align(center)[
   #text(size: 22pt, weight: "bold")[#name]
   #v(5pt)
-  #text(size: 10.5pt)[#focus]
+  #text(size: 10.5pt, weight: "bold")[#role]
+  #text(size: 10.5pt)[ | #focus]
   #v(4pt)
   #text(size: 8.1pt)[
     #location ·
@@ -57,9 +59,8 @@
   ]
 ]
 
-// SUMMARY intentionally omitted from the active one-page resume.
-// == SUMMARY
-// #include "sections/summary.typ"
+== SUMMARY
+#include "sections/summary.typ"
 
 == TECHNICAL SKILLS
 #include "sections/skills/ai-ml.typ"
@@ -68,12 +69,12 @@
 #include "sections/skills/database.typ"
 
 == PROJECTS
-#include "sections/projects/image-colorization.typ"
-#include "sections/projects/brainscan.typ"
-#include "sections/projects/bone-density.typ"
 #include "sections/projects/veerdrishti.typ"
+#include "sections/projects/bone-density.typ"
 #include "sections/projects/aiely.typ"
-// F1 Strategy Lab kept as an alternate block; disabled to hold the one-page layout.
+// Alternate project blocks; uncomment any one of these to swap a slot.
+// #include "sections/projects/brainscan.typ"
+// #include "sections/projects/image-colorization.typ"
 // #include "sections/projects/f1-strategy.typ"
 
 == EXPERIENCE
