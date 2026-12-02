@@ -6,7 +6,7 @@
 
 #set page(
   paper: "a4",
-  margin: 0.5in,
+  margin: 0.45in,
   numbering: none,
 )
 #set text(
@@ -17,7 +17,7 @@
 #set par(
   justify: false,
   leading: 0.6em,
-  spacing: 3pt,
+  spacing: 2.6pt,
 )
 #set block(above: 2pt, below: 2pt)
 #set heading(numbering: none)
@@ -36,19 +36,17 @@
 #show list: set block(above: 3pt, below: 0pt)
 
 #let name = "Gaurav Singh"
-#let role = read("release-info.txt").split("\n").at(0).trim()
 #let focus = "Computer Vision, LLM Systems & Applied Machine Learning"
 
 #set document(
-  title: name + " - " + role + " Resume",
+  title: name + " - Resume",
   author: name,
 )
 
 #align(center)[
   #text(size: 22pt, weight: "bold")[#name]
   #v(5pt)
-  #text(size: 10.5pt, weight: "bold")[#role]
-  #text(size: 10.5pt)[ | #focus]
+  #text(size: 10.5pt)[#focus]
   #v(4pt)
   #text(size: 8.1pt)[
     #location ·
@@ -72,8 +70,11 @@
 == PROJECTS
 #include "sections/projects/image-colorization.typ"
 #include "sections/projects/brainscan.typ"
+#include "sections/projects/bone-density.typ"
+#include "sections/projects/veerdrishti.typ"
 #include "sections/projects/aiely.typ"
-#include "sections/projects/f1-strategy.typ"
+// F1 Strategy Lab kept as an alternate block; disabled to hold the one-page layout.
+// #include "sections/projects/f1-strategy.typ"
 
 == EXPERIENCE
 #include "sections/experience/internship.typ"
